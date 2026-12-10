@@ -17,7 +17,7 @@ One command exports every format, runs the same input through each backend, comp
 ## Quick start
 
 ```bash
-pip install -e ".[tflite,dev]"
+pip install -e ".[tflite,dev]"   # TFLite export needs Python 3.12+
 fundus-export --out build
 ```
 
