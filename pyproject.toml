@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-tflite = ["tensorflow>=2.16", "tf_keras", "onnx2tf>=1.26", "onnx-graphsurgeon", "sng4onnx", "psutil"]
+tflite = ["tensorflow>=2.16", "tf_keras", "onnx2tf>=1.26", "onnx-graphsurgeon", "sng4onnx", "psutil", "ai-edge-litert", "flatbuffers", "requests"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]
