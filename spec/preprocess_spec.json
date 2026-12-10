@@ -1,0 +1,29 @@
+{
+  "spec_version": 1,
+  "description": "Single source of truth for fundus image preprocessing. The Python export pipeline and the Flutter app both read this file, so on-device inputs match training inputs exactly.",
+  "input": {
+    "height": 512,
+    "width": 512,
+    "channels": 3,
+    "channel_order": "RGB",
+    "resize": "bilinear",
+    "keep_aspect": true,
+    "pad_value": 0
+  },
+  "normalize": {
+    "scale": 255.0,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "output": {
+    "kind": "vessel_probability",
+    "channels": 1,
+    "activation": "sigmoid",
+    "threshold": 0.5
+  },
+  "layouts": {
+    "torch": "NCHW",
+    "onnx": "NCHW",
+    "tflite": "NHWC"
+  }
+}

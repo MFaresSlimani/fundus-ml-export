@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fundus-ml-export"
+version = "0.1.0"
+description = "Export retinal vessel segmentation models from PyTorch to ONNX and TFLite, with parity checks and benchmarks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohamed Fares Slimani", email = "faresslimani0@gmail.com" }]
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.26",
+  "pillow>=10",
+  "onnx>=1.16",
+  "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+tflite = ["tensorflow>=2.16", "tf_keras", "onnx2tf>=1.26", "onnx-graphsurgeon", "sng4onnx", "psutil"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+fundus-export = "fundus_export.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["tflite: needs the tflite extra (slow)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

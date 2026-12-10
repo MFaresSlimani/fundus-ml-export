@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[tflite,dev]"
+      - name: Lint
+        run: ruff check src tests && ruff format --check src tests
+      - name: Test
+        run: pytest -q
+      - name: Export and parity report
+        run: fundus-export --out build --runs 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models-py${{ matrix.python }}
+          path: build/
